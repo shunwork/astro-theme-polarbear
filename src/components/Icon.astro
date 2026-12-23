@@ -1,0 +1,8 @@
+---
+interface Props {
+  name: 'left' | 'right' | 'up';
+}
+const paths = { left: 'M10 3 5 8l5 5', right: 'm6 3 5 5-5 5', up: 'm3 10 5-5 5 5' };
+---
+
+<svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d={paths[Astro.props.name]}></path></svg>

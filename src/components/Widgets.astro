@@ -1,0 +1,38 @@
+---
+import { site } from '../site.config';
+import { t } from '../lib/i18n';
+import { getTerms } from '../lib/posts';
+
+const { tags, categories, custom } = site.widgets;
+const tagTerms = tags ? (await getTerms('tags')).slice(0, 10) : [];
+const categoryTerms = categories ? await getTerms('categories') : [];
+---
+
+<aside id="secondary">
+  {custom && (
+    <section id="widget-custom" class="widget-area">
+      <h3 class="widget-title">{custom.title}</h3>
+      <Fragment set:html={custom.content} />
+    </section>
+  )}
+  {categoryTerms.length > 0 && (
+    <section id="categories" class="widget-area widget_categories">
+      <h3 class="widget-title">{t.categories}</h3>
+      <ul class="category-list">
+        {categoryTerms.map(({ name, href, posts }) => (
+          <li class="category-list-item"><a class="category-list-link" href={href}>{name}</a><span class="category-list-count">{posts.length}</span></li>
+        ))}
+      </ul>
+    </section>
+  )}
+  {tagTerms.length > 0 && (
+    <section id="tags" class="widget-area widget_tags">
+      <h3 class="widget-title">{t.tags}</h3>
+      <ul class="tag-list">
+        {tagTerms.map(({ name, href, posts }) => (
+          <li class="tag-list-item"><a class="tag-list-link" href={href} rel="tag">{name}</a><span class="tag-list-count">{posts.length}</span></li>
+        ))}
+      </ul>
+    </section>
+  )}
+</aside>

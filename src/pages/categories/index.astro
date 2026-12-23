@@ -1,0 +1,19 @@
+---
+import { site } from '../../site.config';
+import { t } from '../../lib/i18n';
+import { getTerms } from '../../lib/posts';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const terms = await getTerms('categories');
+---
+
+<BaseLayout title={`${t.categories} - ${site.title}`}>
+  <div class="categories">
+    <div class="categories-title">{t.categoryCount(terms.length)}</div>
+    <div class="categories-tags">
+      {terms.map(({ name, href, posts }) => (
+        <a class="category-link" href={href}>{name}<span class="category-count">{posts.length}</span></a>
+      ))}
+    </div>
+  </div>
+</BaseLayout>

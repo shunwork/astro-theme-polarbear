@@ -1,0 +1,17 @@
+---
+import { t } from '../lib/i18n';
+import Icon from './Icon.astro';
+---
+
+<button type="button" class="back-to-top" id="back-to-top" aria-label={t.backToTop}><Icon name="up" /></button>
+
+<script>
+  const button = document.getElementById('back-to-top')!;
+  const update = () => button.classList.toggle('visible', window.scrollY > 100);
+  window.addEventListener('scroll', update, { passive: true });
+  button.addEventListener('click', () => {
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+  });
+  update();
+</script>

@@ -1,0 +1,19 @@
+---
+// 供 src/pages/*.md 使用的獨立頁面版型
+import { site } from '../site.config';
+import BaseLayout from './BaseLayout.astro';
+
+interface Props {
+  frontmatter: { title: string; description?: string };
+}
+const { title, description } = Astro.props.frontmatter;
+---
+
+<BaseLayout title={`${title} - ${site.title}`} description={description ?? title}>
+  <div id="primary">
+    <article class="post">
+      <header class="post-header"><h1 class="post-title">{title}</h1></header>
+      <div class="post-content"><slot /></div>
+    </article>
+  </div>
+</BaseLayout>

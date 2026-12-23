@@ -1,0 +1,23 @@
+---
+import { site } from '../site.config';
+import { t } from '../lib/i18n';
+import { getPosts } from '../lib/posts';
+import ArchiveItem from '../components/ArchiveItem.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const posts = await getPosts();
+const years = [...new Set(posts.map((post) => post.data.date.getUTCFullYear()))];
+---
+
+<BaseLayout title={`${t.archives} - ${site.title}`}>
+  <div id="primary">
+    <section id="archive" class="archive">
+      {years.map((year) => (
+        <>
+          <div class="collection-title"><h2 class="archive-year">{year}</h2></div>
+          {posts.filter((post) => post.data.date.getUTCFullYear() === year).map((post) => <ArchiveItem post={post} />)}
+        </>
+      ))}
+    </section>
+  </div>
+</BaseLayout>

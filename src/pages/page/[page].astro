@@ -1,0 +1,12 @@
+---
+import PostList from '../../components/PostList.astro';
+import { getPosts, totalPages } from '../../lib/posts';
+
+export async function getStaticPaths() {
+  // 第 1 頁是首頁，這裡從第 2 頁開始
+  const count = totalPages(await getPosts());
+  return Array.from({ length: count - 1 }, (_, i) => ({ params: { page: String(i + 2) } }));
+}
+---
+
+<PostList page={Number(Astro.params.page)} />

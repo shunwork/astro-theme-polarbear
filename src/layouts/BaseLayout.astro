@@ -1,0 +1,28 @@
+---
+import type { ComponentProps } from 'astro/types';
+import '../styles/global.css';
+import { site, themeColors } from '../site.config';
+import BackToTop from '../components/BackToTop.astro';
+import Footer from '../components/Footer.astro';
+import Head from '../components/Head.astro';
+import Header from '../components/Header.astro';
+
+type Props = Omit<ComponentProps<typeof Head>, 'description'> & { description?: string };
+const { description = site.description, ...head } = Astro.props;
+const [themeColor, deputyColor] = themeColors[site.themeColor];
+---
+
+<!doctype html>
+<html lang={site.lang} style={`--theme-color: ${themeColor}; --deputy-color: ${deputyColor}`}>
+  <head>
+    <Head description={description} {...head} />
+  </head>
+  <body>
+    <div id="page">
+      <Header />
+      <main id="content"><slot /></main>
+      <Footer />
+      <BackToTop />
+    </div>
+  </body>
+</html>

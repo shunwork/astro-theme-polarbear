@@ -1,0 +1,7 @@
+---
+// 只輸出 <!-- more --> 之前的內容；沒有標記時不輸出（與 Hexo 相同）
+const html = await Astro.slots.render('default');
+const index = html.search(/<!--\s*more\s*-->/i);
+---
+
+{index >= 0 && <Fragment set:html={html.slice(0, index)} />}

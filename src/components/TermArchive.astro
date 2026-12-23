@@ -1,0 +1,20 @@
+---
+import { site } from '../site.config';
+import type { Term } from '../lib/posts';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ArchiveItem from './ArchiveItem.astro';
+
+interface Props {
+  term: Term;
+}
+const { term } = Astro.props;
+---
+
+<BaseLayout title={`${term.name} - ${site.title}`} description={term.name}>
+  <div id="primary">
+    <section id="archive" class="archive">
+      <div class="archive-title"><h2 class="archive-name">{term.name}</h2></div>
+      {term.posts.map((post) => <ArchiveItem post={post} fullDate />)}
+    </section>
+  </div>
+</BaseLayout>

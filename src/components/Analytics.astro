@@ -1,0 +1,19 @@
+---
+import { site } from '../site.config';
+const { googleAnalytics: ga, baiduAnalytics: baidu } = site;
+---
+
+{
+  ga && (
+    <>
+      <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${ga}`} />
+      <script is:inline define:vars={{ ga }}>
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () { window.dataLayer.push(arguments); };
+        window.gtag('js', new Date());
+        window.gtag('config', ga);
+      </script>
+    </>
+  )
+}
+{baidu && <script is:inline async src={`https://hm.baidu.com/hm.js?${baidu}`} />}

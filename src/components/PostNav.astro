@@ -1,0 +1,26 @@
+---
+import { t } from '../lib/i18n';
+import { postUrl, type Post } from '../lib/posts';
+import Icon from './Icon.astro';
+
+interface Props {
+  /** 較新的一篇，顯示在左側（與 Hexo 相同） */
+  newer?: Post;
+  /** 較舊的一篇，顯示在右側 */
+  older?: Post;
+}
+const { newer, older } = Astro.props;
+---
+
+<nav class="post-nav">
+  {newer && (
+    <a class="prev" href={postUrl(newer)}>
+      <Icon name="left" /> <span class="nav-default">{newer.data.title}</span><span class="nav-mobile">{t.prevPost}</span>
+    </a>
+  )}
+  {older && (
+    <a class="next" href={postUrl(older)}>
+      <span class="nav-default">{older.data.title}</span><span class="nav-mobile">{t.nextPost}</span> <Icon name="right" />
+    </a>
+  )}
+</nav>

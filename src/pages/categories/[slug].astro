@@ -1,0 +1,10 @@
+---
+import TermArchive from '../../components/TermArchive.astro';
+import { getTerms } from '../../lib/posts';
+
+export async function getStaticPaths() {
+  return (await getTerms('categories')).map((term) => ({ params: { slug: term.slug }, props: { term } }));
+}
+---
+
+<TermArchive term={Astro.props.term} />

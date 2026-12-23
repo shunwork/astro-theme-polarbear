@@ -1,0 +1,12 @@
+---
+import { site } from '../site.config';
+const year = new Date().getFullYear();
+---
+
+<footer id="colophon">
+  &copy; {site.since < year && `${site.since} - `}{year}
+  <span class="footer-author">{site.author}.</span>
+  <span class="power-by">
+    Powered by <a href="https://astro.build/">Astro</a> and <a href="https://github.com/frostfan/hexo-theme-polarbear">Polar Bear</a>
+  </span>
+</footer>

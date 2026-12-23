@@ -1,0 +1,17 @@
+---
+import { postUrl, type Post } from '../lib/posts';
+import { formatISO, formatMonthDay } from '../lib/utils';
+
+interface Props {
+  post: Post;
+  /** 完整日期（標籤、分類頁）或只顯示月日（彙整頁） */
+  fullDate?: boolean;
+}
+const { post, fullDate = false } = Astro.props;
+const { title, date } = post.data;
+---
+
+<div class="archive-post">
+  <time class="archive-post-time" datetime={formatISO(date)}>{fullDate ? formatISO(date) : formatMonthDay(date)}</time>
+  <span class="archive-post-title"><a href={postUrl(post)} class="archive-post-link">{title}</a></span>
+</div>

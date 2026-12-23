@@ -1,0 +1,15 @@
+---
+import { t } from '../lib/i18n';
+import Icon from './Icon.astro';
+
+interface Props {
+  prev?: string;
+  next?: string;
+}
+const { prev, next } = Astro.props;
+---
+
+<nav class="pagination">
+  {prev && <a class="prev" href={prev} rel="prev"><Icon name="left" /> <span>{t.prev}</span></a>}
+  {next && <a class="next" href={next} rel="next"><span>{t.next}</span> <Icon name="right" /></a>}
+</nav>

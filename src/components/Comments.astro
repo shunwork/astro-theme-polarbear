@@ -1,0 +1,38 @@
+---
+import { site } from '../site.config';
+import { t } from '../lib/i18n';
+
+interface Props {
+  identifier: string;
+  title: string;
+}
+const { identifier, title } = Astro.props;
+const shortname = site.disqusShortname;
+const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
+---
+
+{shortname && (
+  <div class="comments" id="comments">
+    <div style="text-align: center">
+      <button type="button" class="btn" id="load-disqus" data-shortname={shortname} data-identifier={identifier} data-title={title} data-url={pageUrl}>{t.loadComments}</button>
+    </div>
+    <div id="disqus_thread"></div>
+  </div>
+)}
+
+<script>
+  const button = document.getElementById('load-disqus');
+  button?.addEventListener('click', () => {
+    const { shortname, identifier, title, url } = button.dataset;
+    Object.assign(window, {
+      disqus_config(this: { page: Record<string, string | undefined> }) {
+        Object.assign(this.page, { url, identifier, title });
+      },
+    });
+    const script = document.createElement('script');
+    script.src = `https://${shortname}.disqus.com/embed.js`;
+    script.dataset.timestamp = String(Date.now());
+    document.head.append(script);
+    button.remove();
+  });
+</script>

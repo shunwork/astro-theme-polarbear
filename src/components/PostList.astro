@@ -1,0 +1,42 @@
+---
+import { render } from 'astro:content';
+import { site } from '../site.config';
+import { getPosts, postUrl, totalPages } from '../lib/posts';
+import { formatISO, formatLong, url } from '../lib/utils';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Excerpt from './Excerpt.astro';
+import Pagination from './Pagination.astro';
+import Widgets from './Widgets.astro';
+
+interface Props {
+  page: number;
+}
+const { page } = Astro.props;
+const all = await getPosts();
+const start = (page - 1) * site.postsPerPage;
+const posts = await Promise.all(
+  all.slice(start, start + site.postsPerPage).map(async (post) => ({ post, Content: (await render(post)).Content })),
+);
+const pageUrl = (n: number) => url(n === 1 ? '/' : `/page/${n}/`);
+---
+
+<BaseLayout title={`${site.title} - ${site.description}`}>
+  <div id="primary" class="home">
+    {posts.map(({ post, Content }) => (
+      <article class="post">
+        <header class="post-header">
+          <h1 class="post-title"><a class="post-link" href={postUrl(post)}>{post.data.title}</a></h1>
+          <time class="post-time" datetime={formatISO(post.data.date)}>{formatLong(post.data.date)}</time>
+        </header>
+        <div class="post-excerpt post-content">
+          {post.data.description ? <p>{post.data.description}</p> : <Excerpt><Content /></Excerpt>}
+        </div>
+      </article>
+    ))}
+    <Pagination
+      prev={page > 1 ? pageUrl(page - 1) : undefined}
+      next={page < totalPages(all) ? pageUrl(page + 1) : undefined}
+    />
+  </div>
+  <Widgets />
+</BaseLayout>
