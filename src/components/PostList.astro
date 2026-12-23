@@ -1,6 +1,7 @@
 ---
 import { render } from 'astro:content';
 import { site } from '../site.config';
+import { t } from '../lib/i18n';
 import { getPosts, postUrl, totalPages } from '../lib/posts';
 import { formatISO, formatLong, url } from '../lib/utils';
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -20,7 +21,7 @@ const posts = await Promise.all(
 const pageUrl = (n: number) => url(n === 1 ? '/' : `/page/${n}/`);
 ---
 
-<BaseLayout title={`${site.title} - ${site.description}`}>
+<BaseLayout title={[site.title, site.description].filter(Boolean).join(' - ')}>
   <div id="primary" class="home">
     {posts.map(({ post, Content }) => (
       <article class="post">
@@ -30,6 +31,7 @@ const pageUrl = (n: number) => url(n === 1 ? '/' : `/page/${n}/`);
         </header>
         <div class="post-excerpt post-content">
           {post.data.description ? <p>{post.data.description}</p> : <Excerpt><Content /></Excerpt>}
+          <div class="read-more"><a class="read-more-link" href={postUrl(post)} aria-label={`${t.readMore}: ${post.data.title}`}>{t.readMore}</a></div>
         </div>
       </article>
     ))}

@@ -8,7 +8,7 @@ import Head from '../components/Head.astro';
 import Header from '../components/Header.astro';
 
 type Props = Omit<ComponentProps<typeof Head>, 'description'> & { description?: string };
-const { description = site.description, ...head } = Astro.props;
+const { description = site.description || site.title, ...head } = Astro.props;
 const [themeColor, deputyColor] = themeColors[site.themeColor];
 ---
 

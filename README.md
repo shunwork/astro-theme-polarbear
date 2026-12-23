@@ -54,12 +54,17 @@ draft: false
 | --- | --- |
 | `lang` | 內容語言，輸出到 `<html lang>` |
 | `uiLanguage` | 介面文字：`en`、`zh-TW`、`zh-CN` |
+| `utcOffset` | 文章 `date` 所用的時區，影響 Atom 的發佈時間 |
 | `postsPerPage` | 首頁每頁文章數 |
 | `themeColor` | `Default`、`Mint Green`、`Cobalt Blue`、`Hot Pink`、`Dark Violet` |
 | `menu` | 導覽選單 |
 | `widgets` | 首頁側欄：標籤、分類、自訂區塊 |
 | `googleAnalytics`、`baiduAnalytics` | 統計碼，只在正式建置時輸出 |
 | `disqusShortname` | Disqus 留言，按下按鈕才載入 |
+
+## 訂閱與 sitemap
+
+建置時會自動產生 `/atom.xml`（最新 10 篇全文）與 `/sitemap.xml`。
 
 ## 從 Hexo 搬家
 

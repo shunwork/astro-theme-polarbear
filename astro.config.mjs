@@ -1,7 +1,7 @@
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({
-  // 部署前請改成你的網址（canonical、Open Graph、RSS 都會用到）
+  // 部署前請改成你的網址（canonical、Open Graph、Atom、sitemap 都會用到）
   site: 'https://example.com',
   // 若部署在子路徑（例如 GitHub Pages 專案頁），取消註解並修改
   // base: '/my-blog',

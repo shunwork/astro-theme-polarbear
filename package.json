@@ -14,7 +14,6 @@
     "check": "astro check"
   },
   "dependencies": {
-    "@astrojs/rss": "^4.0.20",
     "astro": "^7.5.3"
   },
   "devDependencies": {

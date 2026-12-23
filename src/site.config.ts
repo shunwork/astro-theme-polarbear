@@ -17,6 +17,8 @@ interface SiteConfig {
   lang: string;
   /** 介面文字的語言 */
   uiLanguage: UILanguage;
+  /** 文章 date 所用的時區，例如 +08:00 */
+  utcOffset: string;
   /** 建站年份，顯示於頁尾 */
   since: number;
   /** 首頁每頁文章數 */
@@ -41,6 +43,7 @@ export const site: SiteConfig = {
   author: 'Your Name',
   lang: 'zh-TW',
   uiLanguage: 'en',
+  utcOffset: '+08:00',
   since: 2024,
   postsPerPage: 5,
   themeColor: 'Default',

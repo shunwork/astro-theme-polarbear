@@ -109,7 +109,7 @@ h6 { font-size: 1rem; }
   display: inline-block;
   margin: 0 auto;
   font-weight: 400;
-  font-size: 22px;
+  font-size: 24px;
   color: rgba(0, 0, 0, 0.7);
 }
 
@@ -222,6 +222,20 @@ h6 { font-size: 1rem; }
 
   iframe, video {
     max-width: 100%;
+  }
+}
+
+/* 首頁摘要：縮小與下一篇的間距 */
+.post-content.post-excerpt {
+  margin-bottom: 10px;
+}
+
+.post-content .read-more-link {
+  font-size: 1.1em;
+  color: var(--dark-gray);
+
+  &:hover {
+    color: var(--theme-color);
   }
 }
 
